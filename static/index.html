@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cold Outreach Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="page-header">
+      <header>
+        <div class="logo-row">
+          <div class="logo-icon">CO</div>
+          <h1>Cold Outreach Pipeline</h1>
+        </div>
+        <p class="subtitle">Automated sourcing, enrichment, email preview, and send</p>
+      </header>
+
+      <div class="send-mode-toggle">
+        <span class="send-mode-label">Send mode</span>
+        <div class="mode-switch" role="group" aria-label="Send mode">
+          <button type="button" id="mode-preview" class="mode-btn active" data-mode="preview">Preview &amp; send</button>
+          <button type="button" id="mode-direct" class="mode-btn" data-mode="direct">Send directly</button>
+        </div>
+        <span class="mode-hint" id="mode-hint"></span>
+      </div>
+    </div>
+
+    <section class="input-section">
+      <div class="input-wrap">
+        <label for="domain-input">Company domain</label>
+        <input type="text" id="domain-input" placeholder="stripe.com" autocomplete="off" />
+      </div>
+      <button type="button" class="btn-run" id="run-btn">Run Pipeline</button>
+    </section>
+
+    <div class="global-error" id="global-error"></div>
+
+    <section class="stages-grid" id="stages-grid">
+      <div class="stage-card" id="stage-1">
+        <div class="stage-num">Stage 1</div>
+        <div class="stage-tool">Ocean.io</div>
+        <div class="stage-label">Lookalike companies</div>
+        <div class="stage-status idle" id="status-1"><span class="icon">○</span> Waiting</div>
+      </div>
+      <div class="stage-card" id="stage-2">
+        <div class="stage-num">Stage 2</div>
+        <div class="stage-tool">Prospeo</div>
+        <div class="stage-label">Decision-makers</div>
+        <div class="stage-status idle" id="status-2"><span class="icon">○</span> Waiting</div>
+      </div>
+      <div class="stage-card" id="stage-3">
+        <div class="stage-num">Stage 3</div>
+        <div class="stage-tool">Prospeo</div>
+        <div class="stage-label">Verified emails</div>
+        <div class="stage-status idle" id="status-3"><span class="icon">○</span> Waiting</div>
+      </div>
+      <div class="stage-card" id="stage-4">
+        <div class="stage-num">Stage 4</div>
+        <div class="stage-tool">Composer</div>
+        <div class="stage-label">Email drafts</div>
+        <div class="stage-status idle" id="status-4"><span class="icon">○</span> Waiting</div>
+      </div>
+    </section>
+
+    <section id="findings-section">
+      <h2 class="section-title">Pipeline Findings</h2>
+      <div class="findings-summary" id="findings-summary"></div>
+
+      <details class="findings-panel" id="companies-panel" open>
+        <summary>Companies <span class="badge" id="companies-count">0</span></summary>
+        <div class="findings-panel-body" id="companies-list"></div>
+      </details>
+
+      <details class="findings-panel" id="contacts-panel" open>
+        <summary>All contacts <span class="badge" id="contacts-count">0</span></summary>
+        <div class="findings-panel-body" id="contacts-list"></div>
+      </details>
+
+      <h3 class="subsection-title">Emails ready to send <span class="badge" id="preview-count">0</span></h3>
+      <div class="email-cards" id="email-cards"></div>
+    </section>
+
+    <section id="confirm-section">
+      <div class="summary-bar">
+        <span class="count-badge" id="confirm-count">0</span>
+        <span>emails ready to send</span>
+        <span class="from-badge" id="from-badge">from you@yourdomain.com</span>
+      </div>
+      <button type="button" id="send-btn">Send Selected Emails</button>
+    </section>
+
+    <section id="send-results">
+      <div class="result-line success" id="result-sent"></div>
+      <div class="result-line fail" id="result-failed"></div>
+      <ul class="failed-list" id="failed-list"></ul>
+    </section>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

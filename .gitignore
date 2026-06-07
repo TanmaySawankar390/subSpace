@@ -1,0 +1,43 @@
+# Secrets — never commit real keys
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Tools / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and local artifacts
+*.log
+*.bak
+_check.js
+
+# Local docs (assignment briefs, notes)
+*.pdf
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
