@@ -19,7 +19,7 @@ from pipeline.stage4_brevo import send_all_emails
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
-app = FastAPI(title="Cold Outreach Pipeline")
+app = FastAPI(title="SCM")
 cfg = load_config()
 
 STATIC_DIR = Path(__file__).parent / "static"
@@ -57,6 +57,11 @@ def build_drafts(contacts: list[Contact], sender_name: str) -> list[EmailDraft]:
             )
         )
     return drafts
+
+
+@app.get("/app", response_class=HTMLResponse)
+async def serve_app() -> str:
+    return (STATIC_DIR / "app.html").read_text(encoding="utf-8")
 
 
 @app.get("/", response_class=HTMLResponse)

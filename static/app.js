@@ -3,8 +3,8 @@
 
   const SEND_MODE_KEY = "sendMode";
   const MODE_HINTS = {
-    preview: "Review and edit emails, then send selected contacts.",
-    direct: "Send to all resolved contacts automatically after pipeline completes.",
+    preview: "Edit drafts and choose recipients before sending.",
+    direct: "Send to all enriched contacts when the campaign completes.",
   };
 
   const state = {
@@ -82,7 +82,7 @@
     });
 
     if (!direct) {
-      sendBtn.textContent = state.sendCompleted ? "Sent" : "Send Selected Emails";
+      sendBtn.textContent = state.sendCompleted ? "Sent" : "Dispatch emails";
     }
   }
 
@@ -113,10 +113,10 @@
     const { companies, contacts, resolved, unresolved } = state.findings;
     el("findings-summary").innerHTML = `
       <div class="summary-chip"><strong>${companies.length}</strong> companies</div>
-      <div class="summary-chip"><strong>${contacts.length}</strong> contacts found</div>
-      <div class="summary-chip"><strong>${resolved.length}</strong> emails resolved</div>
+      <div class="summary-chip"><strong>${contacts.length}</strong> contacts</div>
+      <div class="summary-chip"><strong>${resolved.length}</strong> enriched</div>
       <div class="summary-chip"><strong>${unresolved.length}</strong> no email</div>
-      <div class="summary-chip"><strong>${state.drafts.length}</strong> drafts ready</div>
+      <div class="summary-chip"><strong>${state.drafts.length}</strong> drafts</div>
     `;
   }
 
@@ -142,7 +142,7 @@
               <td>${escapeHtml(company.industry || "-")}</td>
               <td>${escapeHtml(company.employee_count || "-")}</td>
               <td>${company.is_seed
-                ? '<span class="tag tag-seed">Searched</span>'
+                ? '<span class="tag tag-seed">Target</span>'
                 : '<span class="tag tag-lookalike">Lookalike</span>'}</td>
             </tr>
           `).join("")}
@@ -172,7 +172,7 @@
             const email = contact.email || resolvedEmails[normalizeLinkedin(contact.linkedin_url)];
             return `
               <tr>
-                <td>${escapeHtml(contact.full_name)}${company.is_seed ? '<span class="tag tag-seed">Searched</span>' : ""}</td>
+                <td>${escapeHtml(contact.full_name)}${company.is_seed ? '<span class="tag tag-seed">Target</span>' : ""}</td>
                 <td>${escapeHtml(contact.title || "-")}</td>
                 <td>${escapeHtml(company.name || company.domain || "-")}</td>
                 <td class="mono"><a class="findings-link" href="${escapeHtml(contact.linkedin_url)}" target="_blank" rel="noopener">${escapeHtml(contact.linkedin_url)}</a></td>
@@ -262,12 +262,12 @@
       el(`stage-${stage}`).className = "stage-card";
       const status = el(`status-${stage}`);
       status.className = "stage-status idle";
-      status.innerHTML = '<span class="icon">○</span> Waiting';
+      status.innerHTML = '<span class="icon">○</span> Idle';
     }
 
     const sendBtn = el("send-btn");
     sendBtn.disabled = false;
-    sendBtn.textContent = "Send Selected Emails";
+    sendBtn.textContent = "Dispatch emails";
   }
 
   function setStageRunning(stage, label, tool) {
@@ -297,7 +297,7 @@
   function runPipeline() {
     const domain = el("domain-input").value.trim();
     if (!domain) {
-      showError("Please enter a company domain.");
+      showError("Enter a target company domain.");
       return;
     }
 
@@ -432,7 +432,7 @@
       showError(`Send failed: ${error.message}`);
       if (!autoSend) {
         sendBtn.disabled = false;
-        sendBtn.textContent = "Send Selected Emails";
+        sendBtn.textContent = "Dispatch emails";
       } else {
         setStageError(4, "Send failed");
       }

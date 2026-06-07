@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaign — SCM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/theme.js"></script>
+</head>
+<body class="page-app">
+  <nav class="site-nav">
+    <a href="/" class="brand">
+      <span class="brand-mark">SCM</span>
+      <span class="brand-lockup">
+        <span class="brand-name">SCM</span>
+        <span class="brand-tag">Send Cold Mails</span>
+      </span>
+    </a>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="app-header">
+      <div class="app-header-text">
+        <p class="text-kicker">Campaign builder</p>
+        <h1 class="text-section-title">New campaign</h1>
+        <p class="app-subtitle text-body">Target a company domain and run the full outreach pipeline.</p>
+      </div>
+      <div class="send-mode-toggle">
+        <span class="send-mode-label">Delivery</span>
+        <div class="mode-switch" role="group" aria-label="Send mode">
+          <button type="button" id="mode-preview" class="mode-btn active" data-mode="preview">Review first</button>
+          <button type="button" id="mode-direct" class="mode-btn" data-mode="direct">Auto-send</button>
+        </div>
+        <span class="mode-hint" id="mode-hint"></span>
+      </div>
+    </header>
+
+    <section class="input-section">
+      <div class="input-wrap">
+        <label for="domain-input">Target company</label>
+        <input type="text" id="domain-input" placeholder="stripe.com" autocomplete="off" />
+      </div>
+      <button type="button" class="btn-run" id="run-btn">Launch campaign</button>
+    </section>
+
+    <div class="global-error" id="global-error"></div>
+
+    <section class="stages-grid" id="stages-grid">
+      <div class="stage-card" id="stage-1">
+        <div class="stage-num">Step 1</div>
+        <div class="stage-tool">Discover</div>
+        <div class="stage-label">Lookalike companies</div>
+        <div class="stage-status idle" id="status-1"><span class="icon">○</span> Idle</div>
+      </div>
+      <div class="stage-card" id="stage-2">
+        <div class="stage-num">Step 2</div>
+        <div class="stage-tool">Identify</div>
+        <div class="stage-label">Decision-makers</div>
+        <div class="stage-status idle" id="status-2"><span class="icon">○</span> Idle</div>
+      </div>
+      <div class="stage-card" id="stage-3">
+        <div class="stage-num">Step 3</div>
+        <div class="stage-tool">Enrich</div>
+        <div class="stage-label">Verified emails</div>
+        <div class="stage-status idle" id="status-3"><span class="icon">○</span> Idle</div>
+      </div>
+      <div class="stage-card" id="stage-4">
+        <div class="stage-num">Step 4</div>
+        <div class="stage-tool">Compose</div>
+        <div class="stage-label">Outreach drafts</div>
+        <div class="stage-status idle" id="status-4"><span class="icon">○</span> Idle</div>
+      </div>
+    </section>
+
+    <section id="findings-section">
+      <h2 class="section-title">Campaign results</h2>
+      <div class="findings-summary" id="findings-summary"></div>
+
+      <details class="findings-panel" id="companies-panel" open>
+        <summary>Companies <span class="badge" id="companies-count">0</span></summary>
+        <div class="findings-panel-body" id="companies-list"></div>
+      </details>
+
+      <details class="findings-panel" id="contacts-panel" open>
+        <summary>Contacts <span class="badge" id="contacts-count">0</span></summary>
+        <div class="findings-panel-body" id="contacts-list"></div>
+      </details>
+
+      <h3 class="subsection-title">Outreach drafts <span class="badge" id="preview-count">0</span></h3>
+      <div class="email-cards" id="email-cards"></div>
+    </section>
+
+    <section id="confirm-section">
+      <div class="summary-bar">
+        <span class="count-badge" id="confirm-count">0</span>
+        <span>emails selected</span>
+        <span class="from-badge" id="from-badge">from you@yourdomain.com</span>
+      </div>
+      <button type="button" id="send-btn" class="btn btn-primary btn-lg">Dispatch emails</button>
+    </section>
+
+    <section id="send-results">
+      <div class="result-line success" id="result-sent"></div>
+      <div class="result-line fail" id="result-failed"></div>
+      <ul class="failed-list" id="failed-list"></ul>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-meta">
+      <a href="https://github.com/TanmaySawankar390" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="Tanmay on GitHub">
+        <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <span class="footer-divider" aria-hidden="true">·</span>
+      <p class="text-caption footer-credit">
+        Made with <span class="footer-heart" aria-hidden="true">♥</span> by
+        <a href="https://github.com/TanmaySawankar390" class="footer-link" target="_blank" rel="noopener noreferrer">Tanmay</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
